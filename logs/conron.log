@@ -1,0 +1,22 @@
+$ python3 scripts/conron.py --inadvisably-no-sandbox
+Temporary comparison settings {"challenge_module": "Challenge", "solution_module": "Solution", "theorem_names": ["SolitaryNumber.sigma_ten_bound", "SolitaryNumber.friendly_ten_gt", "SolitaryNumber.is_ten_solitary_up_to"], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"], "external_kernels": {"con-ron": ["con-ron", "--verified"]}}
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2480/2482] Replayed Challenge
+warning: Challenge.lean:64:8: declaration uses `sorry`
+warning: Challenge.lean:69:8: declaration uses `sorry`
+warning: Challenge.lean:74:8: declaration uses `sorry`
+Build completed successfully (2482 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SolitaryNumber.sigma_ten_bound, SolitaryNumber.friendly_ten_gt, SolitaryNumber.is_ten_solitary_up_to, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (3318 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SolitaryNumber.sigma_ten_bound, SolitaryNumber.friendly_ten_gt, SolitaryNumber.is_ten_solitary_up_to, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 13742 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+exit=0

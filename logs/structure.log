@@ -1,0 +1,17 @@
+PASS formalization.yaml v0.4 Draft 7 and project metadata checks
+PASS toolchain, Mathlib, 4 config keys, 3 selected names, 3 permitted axioms
+PASS Audit.lean: 7 lines, 166 bytes
+PASS Challenge.lean: 78 lines, 2901 bytes
+PASS Solitary/Primes.lean: 1405 lines, 60986 bytes
+PASS Solitary/PrimesCore.lean: 58 lines, 2266 bytes
+PASS Solitary/Shape.lean: 165 lines, 6835 bytes
+PASS Solitary/Square.lean: 44 lines, 1886 bytes
+PASS Solitary/Trace1.lean: 4261 lines, 415523 bytes
+PASS Solitary/Trace2.lean: 4266 lines, 429060 bytes
+PASS Solitary/Trace3.lean: 4353 lines, 433435 bytes
+PASS Solitary/Trace4.lean: 4247 lines, 424046 bytes
+PASS Solitary/Trace5.lean: 4037 lines, 399485 bytes
+PASS Solitary/Tree.lean: 123 lines, 4998 bytes
+PASS Solution.lean: 65 lines, 2295 bytes
+PASS 13 module headers, 0 symlinks, 0 forbidden proof tokens, 3 statement holes
+PASS workflow YAML and sandbox command

@@ -1,0 +1,48 @@
+name: Verify solitary number bound
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "2"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install local checkers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap python3-yaml python3-jsonschema
+      - name: Check release and certificate
+        run: |
+          sha256sum -c SHA256SUMS
+          /usr/bin/python3 scripts/check.py
+          python3 scripts/inputs.py
+          python3 audit/friend10/verify.py
+          python3 audit/friend10/crosscheck.py
+          python3 audit/friend10/tamper.py
+          python3 scripts/primes.py --check
+          python3 scripts/tree.py --check
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+      - name: Fetch pinned dependency cache
+        run: |
+          lake exe cache get Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.NumberTheory.LucasPrimality Mathlib.Data.ZMod.Basic
+      - name: Build and audit
+        run: |
+          lake --wfail build
+          lake --wfail build Audit
+          lake build Challenge
+          lake env python3 scripts/replay.py
+          lake env python3 scripts/negative.py
+      - name: Compare with Bubblewrap
+        run: lake comparator

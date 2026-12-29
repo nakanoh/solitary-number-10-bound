@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SolitaryNumber.sigma_ten_bound",
+    "SolitaryNumber.friendly_ten_gt",
+    "SolitaryNumber.is_ten_solitary_up_to"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,7 @@
+$ lake --wfail build Audit
+ℹ [3318/3320] Built Audit (1.1s)
+info: Audit.lean:5:0: 'SolitaryNumber.sigma_ten_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:6:0: 'SolitaryNumber.friendly_ten_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:7:0: 'SolitaryNumber.is_ten_solitary_up_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3320 jobs).
+exit=0

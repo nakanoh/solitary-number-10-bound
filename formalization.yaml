@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Every distinct friend of 10 exceeds 10^80"
+  description: >-
+    For every positive integer n different from 10, if five times the sum of the
+    positive divisors of n equals 9n, then n is strictly greater than 10^80.
+    Equivalently, 10 is its only friend through 10^80 in the Formal Conjectures
+    definition. The proof excludes even n and multiples of three, forces a
+    square, and checks 4,663 instructions of a finite factor tree with 348
+    Lucas certificates. No bound on the number of distinct prime factors is
+    assumed. The cutoff is 10^42 times the one in Fifka's Corollary 9.1.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11Y11", "11Y70"]
+
+sources:
+  - title: "10 と約数和比が等しい整数の下限"
+    type: "unpublished proof and arithmetic certificate"
+    id: "urn:sha256:7c65910e5a57dc05540ba19c7b1cd663ee69447c3bdd69c590aa5f40d8397ee2"
+    location: "audit/friend10/proof.md and audit/friend10/certificate.json"
+    relationship: "formalizes"
+    note: >-
+      The supplied 2026-12-28 audit states the full bounded result. The archive
+      hash and exact file matches are recorded in logs/inputs.log. The original
+      script outputs are cross-checks and carry no logical authority in Lean.
+  - title: "Formal Conjectures, Solitary Numbers"
+    authors: ["The Formal Conjectures Authors"]
+    type: "formal statement"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SolitaryNumber.lean#L52"
+    location: "SolitaryNumber.Friendly, SolitaryNumber.IsSolitary, SolitaryNumber.is_ten_solitary"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: >-
+      Git blob 4839a096a710b68500a522887c3fa0c4dca1f3ee. The definitions are
+      unchanged. The quantified variable m in the question is bounded by 10^80.
+  - title: "Every friend of 10 has at least eleven distinct prime factors"
+    authors: ["Filip Fifka"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/2611.28126v1"
+    location: "Corollary 9.1"
+    relationship: "background"
+    note: "The comparison is with n > 10^38. No result from the paper is used as an assumption."
+  - title: "Is 10 a solitary number?"
+    authors: ["Caio Comitre Rossi"]
+    type: "computational project"
+    id: "https://github.com/caioross/solitary10"
+    location: "README.md, Git blob 80d47f27a960d0c08b6f8d9469793bba4292377c"
+    relationship: "background"
+    note: >-
+      The README reports a conditional 10^32 bound and a 10^45 computation
+      for exactly ten distinct prime divisors. Its full 10^45 sweep was planned.
+      The new cutoff is 10^35 times that restricted cutoff.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SolitaryNumber.lean"
+    relationship: "adapts"
+    note: "Same predicate definitions and argument order, bounded quantifier in the conclusion."
+  - id: "https://github.com/Riemann15/friend-of-10-lean"
+    relationship: "independent"
+    note: "The supplied audit discusses this work on a sixth-power factor as a separate metric."
+
+status:
+  scope: >-
+    Strict lower bound for all distinct positive friends of 10, including
+    exclusion of the endpoint 10^80. The unbounded IsSolitary 10 question
+    and any improvement to the count of distinct prime divisors remain
+    outside the claims. The project assumes no external mathematical results
+    beyond what is proved in Lean and its locked libraries.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SolitaryNumber.sigma_ten_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SolitaryNumber.friendly_ten_gt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SolitaryNumber.is_ten_solitary_up_to"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Coordinated agents wrote the general proofs and certificate translators.
+        Local Lean 4.36.0, Mathlib, Python, leanchecker and Lake Comparator were
+        used to test and audit the development.
+      prompting_notes: >-
+        The project owner supplied the mathematical audit and specified the
+        exact upstream commit, bound, verification requirements and packaging.
+    - method: "other"
+      models: []
+      framework: "Python and Lean 4"
+      tool_setup: >-
+        Deterministic translation produces one theorem per trace row and
+        one proof per primality record. Lean checks all numerical witnesses.
+  spend_usd: "not tracked"
+  notes: >-
+    The owner selected and scoped the development. AI agents produced the Lean
+    code, checks, documentation and packaging from the supplied material.
+    The search that produced the original certificate is outside this development.
+
+fidelity:
+  divergences: >-
+    The arithmetic theorem matches the supplied bound exactly. The proof of
+    squareness uses parity of the divisor count. Partial lifts are applied
+    sequentially. The preordered certificate is compiled to a postorder proof
+    with the same row numbers. No correctness claim is made for the Python
+    interpreters themselves. The unrestricted upstream statement has no proof
+    here. Only comparison variables at most 10^80 are covered.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Compared the upstream source, declarations and certificate, regenerated
+    proof terms, checked the Lean dependencies, replayed the project modules
+    and tested deliberately incorrect changes. Bubblewrap could not start
+    in the local environment. Local comparisons used the explicit
+    non-sandbox option. Both Lean and con-ron in verified mode accepted the
+    proof export. No external human review or registry approval is claimed.
+
+alignment:
+  namespace: "SolitaryNumber"
+  statements:
+    - source: "audit/friend10/proof.md, opening assertion"
+      lean: "SolitaryNumber.sigma_ten_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Friendly n 10 with n distinct from 10"
+      lean: "SolitaryNumber.friendly_ten_gt"
+      module: "Solution"
+      status: "proved"
+    - source: "SolitaryNumber.is_ten_solitary"
+      lean: "SolitaryNumber.is_ten_solitary_up_to"
+      module: "Solution"
+      status: "partial"
+      note: "The bounded statement is proved. The upstream quantifier has no upper limit."
+acknowledgements: "The Formal Conjectures authors, Lean and Mathlib contributors, and the supplied audit."

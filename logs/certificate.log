@@ -1,0 +1,10 @@
+PASS ('friend10', 80, 0) {'events': {'split': 1221, 'three': 291, 'lift0': 387, 'basic': 2530, 'excess': 234}, 'max_depth': 10, 'prime_count': 348}
+PASS independent reconstruction friend10 4663 events, 3442 terminal rows
+PASS tamper 36
+PASS primality certificate rendering
+Trace1.lean: 415523 bytes
+Trace2.lean: 429060 bytes
+Trace3.lean: 433435 bytes
+Trace4.lean: 424046 bytes
+Trace5.lean: 399485 bytes
+PASS 4663 instruction proofs

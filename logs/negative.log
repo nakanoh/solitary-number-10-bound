@@ -1,0 +1,147 @@
+$ lake env python3 scripts/negative.py
+PASS both unmodified controls
+REJECT sigma_ten_bound: raise exponent (exit 1)
+Probe.lean:47:8: error: Type mismatch: After simplification, term
+  hb
+ has type
+  10 ^ 81 ≥ n
+but is expected to have type
+  n ≤ 10 ^ 80
+Probe.lean:55:2: error: Tactic `apply` failed: could not unify the conclusion of `sigma_ten_bound n hn hne`
+  10 ^ 81 < n
+with the goal
+  10 ^ 80 < n
+
+Note: The full type of `sigma_ten_bound n hn hne` is
+  5 * (σ 1) n = 9 * n → 10 ^ 81 < n
+
+n : ℕ
+hne : n ≠ 10
+hn : 0 < n
+left✝ : 0 < 10
+he : (σ 1) n * 10 = 18 * n
+⊢ 10 ^ 80 < n
+
+REJECT sigma_ten_bound: break the ratio (exit 1)
+Probe.lean:43:43: error: Application type mismatch: The argument
+  he
+has type
+  5 * (σ 1) n = 8 * n
+but is expected to have type
+  5 * (σ 1) n = 9 * n
+in the application
+  Solitary.shape hn hne he
+Probe.lean:48:8: error: Type mismatch: After simplification, term
+  he
+ has type
+  5 * (σ 1) n = 8 * n
+but is expected to have type
+  5 * (σ 1) n = 9 * n
+Probe.lean:56:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+
+REJECT sigma_ten_bound: allow ten (exit 1)
+Probe.lean:43:39: error: Application type mismatch: The argument
+  hne
+has type
+  n ≠ 11
+but is expected to have type
+  n ≠ 10
+in the application
+  Solitary.shape hn hne
+Probe.lean:55:29: error: Application type mismatch: The argument
+  hne
+has type
+  n ≠ 10
+but is expected to have type
+  n ≠ 11
+in the application
+  sigma_ten_bound n hn hne
+
+REJECT friendly_ten_gt: reverse inequality (exit 1)
+Probe.lean:55:2: error: Tactic `apply` failed: could not unify the conclusion of `sigma_ten_bound n hn hne`
+  10 ^ 80 < n
+with the goal
+  n < 10 ^ 80
+
+Note: The full type of `sigma_ten_bound n hn hne` is
+  5 * (σ 1) n = 9 * n → 10 ^ 80 < n
+
+n : ℕ
+hne : n ≠ 10
+hn : 0 < n
+left✝ : 0 < 10
+he : (σ 1) n * 10 = 18 * n
+⊢ n < 10 ^ 80
+Probe.lean:63:65: error: Application type mismatch: The argument
+  friendly_ten_gt m hf h
+has type
+  m < 10 ^ 80
+but is expected to have type
+  10 ^ 80 < m
+in the application
+  Nat.not_lt_of_ge hm (friendly_ten_gt m hf h)
+
+REJECT friendly_ten_gt: change the friend (exit 1)
+Probe.lean:54:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (σ 1) 10
+in the target expression
+  (σ 1) n * 9 = (σ 1) 9 * n
+
+n : ℕ
+hne : n ≠ 10
+hn : 0 < n
+left✝ : 0 < 9
+he : (σ 1) n * 9 = (σ 1) 9 * n
+⊢ 10 ^ 80 < n
+Probe.lean:63:84: error: Application type mismatch: The argument
+  hf
+has type
+  Friendly m 10
+but is expected to have type
+  Friendly m 9
+in the application
+  friendly_ten_gt m hf
+
+REJECT is_ten_solitary_up_to: increase cutoff (exit 1)
+Probe.lean:63:65: error: Application type mismatch: The argument
+  friendly_ten_gt m hf h
+has type
+  10 ^ 80 < m
+but is expected to have type
+  10 ^ 81 < m
+in the application
+  Nat.not_lt_of_ge hm (friendly_ten_gt m hf h)
+
+REJECT is_ten_solitary_up_to: reverse conclusion (exit 1)
+Probe.lean:63:87: error: Application type mismatch: The argument
+  h
+has type
+  ¬m ≠ 10
+but is expected to have type
+  m ≠ 10
+in the application
+  friendly_ten_gt m hf h
+
+REJECT omit last feasible exponent at root (exit 1)
+Probe.lean:4:48: error: Application type mismatch: The argument
+  Eq.refl true
+has type
+  true = true
+but is expected to have type
+  decide (cap < 1 * 5 ^ 114 * 1) = true
+in the application
+  stop 1 1 5 1 114 (Eq.refl true)
+
+REJECT corrupt primality witness for 3 (exit 1)
+Probe.lean:5:64: error: Application type mismatch: The argument
+  Eq.refl true
+has type
+  true = true
+but is expected to have type
+  Pratt.check 3 1 0 [2] = true
+in the application
+  Pratt.prime 3 1 0 (Pratt.Factors.cons prime_2 Pratt.Factors.nil) (Eq.refl true)
+
+PASS 9/9 Lean mutations rejected
+exit=0

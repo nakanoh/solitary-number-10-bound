@@ -1,0 +1,80 @@
+{
+  "stem": "SolitaryNumber",
+  "baseline": "Fifka, Cor. 9.1 の N>10^38。Rossi の README では 10^45 の全 ω 検査は予定。",
+  "finding": "N>10^80。範囲は 10^42 倍。ω≥11 の仮定も不要。一般解決の公開主張は式 (1) の a=0,b≥8 を排除できない。",
+  "lean": "4,663 指示、最大深さ10、素数証明348。約1,600–3,200行とデータ。σ の乗法性、Lucas 判定、分岐の健全性を証明しカーネルで分割評価。",
+  "sources": [
+    "https://arxiv.org/abs/2611.28126",
+    "https://arxiv.cnoctave.top/pdf/2611.28126#page=1",
+    "https://github.com/caioross/solitary10",
+    "https://github.com/umpolungfish/solitary_10/blob/main/SOLITARY_10.md",
+    "https://github.com/Riemann15/friend-of-10-lean",
+    "https://github.com/vincentkoc/solved-conjectures/pull/1185"
+  ],
+  "path": "FormalConjectures/Wikipedia/SolitaryNumber.lean",
+  "source_sha256": "b7fd25c1474363582c7278e94eda1818a0735f4c557458c596e624d5aae87da0",
+  "targets": [
+    {
+      "tag_line": 51,
+      "line": 52,
+      "declaration": "is_ten_solitary",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SolitaryNumber.lean#L52"
+    }
+  ],
+  "status": "accepted",
+  "decision": "accepted",
+  "value_10": 8,
+  "lean_feasibility_10": 8,
+  "collision_risk_5": 2,
+  "external_assumptions": 0,
+  "lean_executed": false,
+  "assessment": "SolitaryNumber と friend of 10 は0件。PR 1185 は近似分離。既報の全称主張に問題あり。",
+  "audit": "audit/friend10",
+  "tamper_cases": 36,
+  "github_query_ids": [
+    "G179",
+    "G180",
+    "G181",
+    "G182",
+    "G183",
+    "G184",
+    "G185",
+    "G186",
+    "G187",
+    "G188",
+    "G189",
+    "G190",
+    "G191",
+    "G192",
+    "G193",
+    "G194",
+    "G195",
+    "G196",
+    "G197",
+    "G198",
+    "G199",
+    "G200",
+    "G201",
+    "G202",
+    "G203",
+    "G204"
+  ],
+  "github_counts": {
+    "issues": 13,
+    "prs": 13
+  },
+  "github_capped": 8,
+  "palomar_query_ids": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P068",
+    "P069",
+    "P076",
+    "P077"
+  ],
+  "palomar_pages": 9,
+  "palomar_distinct_ids": 1
+}

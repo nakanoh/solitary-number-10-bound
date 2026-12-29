@@ -1,0 +1,16 @@
+name = "solitary-number-lean"
+version = "1.0.0"
+defaultTargets = ["Solitary", "Solution"]
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[lean_lib]]
+name = "Solitary"
+globs = ["Solitary.+"]
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "Challenge"
+[[lean_lib]]
+name = "Audit"

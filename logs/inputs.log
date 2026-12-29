@@ -1,0 +1,12 @@
+PASS input bytes 274724 sha256 ba7397012b73e3365d248c63d22851eba588610e046babe8f1109b886d3eb651
+PASS input manifest and packaged bytes 7c65910e5a57dc05540ba19c7b1cd663ee69447c3bdd69c590aa5f40d8397ee2 audit/friend10/certificate.json
+PASS input manifest and packaged bytes f95c736fced601d44e654c76f65f629663c271ed77bf1c4c9aa4dd83a6a6da6b audit/friend10/crosscheck.py
+PASS input manifest and packaged bytes 4aea4cef0acfd9a50e60206b10dbf5f34389bacbce2ce8eaef71d9e502568f1b audit/friend10/proof.md
+PASS input manifest and packaged bytes 3141e9544a2a4bacdd1480449f0a4d515f11c20985167279cc67a1a5583ae204 audit/friend10/tamper.py
+PASS input manifest and packaged bytes 559e17b10f70af24d0b69f889aa95db3b4435627a642c06363aff372d3496d1a audit/friend10/verify.py
+PASS checked_list.json selection, exact commit and all five audit files
+PASS upstream d3dbc6f0a6e87ee69238d653b045db30ca5a6c63 FormalConjectures/Wikipedia/SolitaryNumber.lean 2038 bytes
+PASS SHA256 b7fd25c1474363582c7278e94eda1818a0735f4c557458c596e624d5aae87da0 Git blob 4839a096a710b68500a522887c3fa0c4dca1f3ee
+PASS exact upstream question at line 52: theorem is_ten_solitary : IsSolitary 10 := by
+PASS Challenge.lean exact Friendly and IsSolitary source block a322d9ac7943769411dc68ec41f1fd51ec240be71e1c74a5ac373fbd196ef298
+PASS Solution.lean exact Friendly and IsSolitary source block a322d9ac7943769411dc68ec41f1fd51ec240be71e1c74a5ac373fbd196ef298
