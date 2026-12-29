@@ -16,7 +16,20 @@ jobs:
       - name: Install local checkers
         run: |
           sudo apt-get update
-          sudo apt-get install -y bubblewrap python3-yaml python3-jsonschema
+          sudo apt-get install -y apparmor bubblewrap python3-yaml python3-jsonschema
+      - name: Load Ubuntu's AppArmor profile for Bubblewrap
+        run: |
+          set -euo pipefail
+          # Extract the Ubuntu package so only the Bubblewrap profile is loaded.
+          cd "$(mktemp -d "$RUNNER_TEMP/bwrap.XXXXXXXX")"
+          apt-get download apparmor-profiles
+          dpkg-deb --extract apparmor-profiles_*.deb unpacked
+          profile=unpacked/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          test -s "$profile"
+          sudo apparmor_parser --replace "$profile"
+          bwrap --version
+          bwrap --unshare-user --unshare-net --ro-bind / / -- /usr/bin/true
+          echo "PASS Bubblewrap user and network namespaces"
       - name: Check release and certificate
         run: |
           sha256sum -c SHA256SUMS
